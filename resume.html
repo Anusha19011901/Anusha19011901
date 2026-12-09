@@ -25,8 +25,12 @@
   .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font:10pt system-ui,sans-serif}
   .bar a,.bar button{font:inherit;color:#111;text-decoration:none;border:1.5px solid #111;background:#fff;padding:5px 10px;cursor:pointer}
   .bar button:hover,.bar a:hover{background:#111;color:#fff}
+  @keyframes arrive{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+  html.arrive body{animation:arrive 560ms cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 30%}
+  @media (prefers-reduced-motion:reduce){html.arrive body{animation:none}}
   @media print{.bar{display:none}body{padding:0;max-width:none}a{color:#111;text-decoration:none}h2{break-after:avoid}.item{break-inside:avoid}}
 </style>
+<script>try{if(sessionStorage.getItem('intro-arrive')==='1'){document.documentElement.classList.add('arrive');sessionStorage.removeItem('intro-arrive');}}catch(e){}</script>
 </head>
 <body>
 
@@ -37,18 +41,19 @@
 
 <h1>Anusha Seshadri</h1>
 <p class="sub">New York City · <a href="mailto:anushaseshadri1901@gmail.com">anushaseshadri1901@gmail.com</a> · <a href="https://www.linkedin.com/in/anusha-seshadri-9021a3215/">LinkedIn</a> · <a href="https://github.com/Anusha19011901">GitHub</a></p>
-<p class="summary">AI / Data Scientist leading the AI and data science function at Digestive Disease Care, applying deep learning, generative AI, and applied statistics to healthcare operations, claims, and interoperability problems. M.S. in Data Science from Rochester Institute of Technology. Holds an Indian patent for a novel AI-driven clinical risk prediction framework applying optimized membership functions and defuzzification to multi-dimensional biological attributes. Strong quantitative and programming foundations in Python, PyTorch, and CUDA, with experience analyzing large-scale imaging-adjacent and sensor datasets in multidisciplinary research settings.</p>
+<p class="summary">AI / Data Scientist leading the AI and data science function at Digestive Disease Care, applying deep learning, generative AI, and applied statistics to healthcare operations, claims, and interoperability problems. M.S. in Data Science from Rochester Institute of Technology. Holds a granted Indian patent for an interpretable cardiac risk prediction method built on hybrid fuzzy membership functions and centroid defuzzification. Strong quantitative and programming foundations in Python, PyTorch, and CUDA, with experience analyzing large-scale imaging-adjacent and sensor datasets in multidisciplinary research settings.</p>
 
 <h2>Experience</h2>
 <div class="item">
   <div class="head"><b>AI Engineer</b><span>Jun 2026 — Present</span></div>
   <div class="org">Digestive Disease Care — New York, NY</div>
   <ul>
-    <li>Leading an AI and data science initiative focused on claims and revenue cycle operations, including a denial-prediction model, automated insurance verification at intake, and payer performance analytics, in active discovery with billing and clinical teams to map current systems and historical claims data.</li>
-    <li>Scoping an interoperability layer to standardize payer data exchange, evaluating HL7 FHIR-based integration with the practice's Epic environment to support real-time eligibility checks and cost estimation.</li>
-    <li>Designing an OCR-based insurance card intake pipeline paired with DDC's historical billing data to generate pre-visit out-of-pocket cost estimates for patients.</li>
-    <li>Applying prior AI/ML research experience (deep learning, NLP, generative AI) to healthcare-specific problems, including claims denial patterns, patient billing communication, and operational analytics.</li>
-    <li>One of two founding members of DDC's AI/Data Science function, positioned to lead the team as it scopes and hires additional engineers to build out the roadmap.</li>
+    <li>Leading DDC's AI and data science work on claims and revenue cycle operations. Building a claims denial-prediction model trained on the practice's historical billing data to flag high-risk claims before they are submitted.</li>
+    <li>Developing an interoperability layer on HL7 FHIR that connects to the practice's Epic environment, enabling real-time insurance eligibility checks and cost estimation.</li>
+    <li>Built an OCR-based insurance card intake pipeline that pairs extracted card data with DDC's historical billing data to give patients out-of-pocket cost estimates before their visit.</li>
+    <li>Work daily with billing staff, clinical teams, and insurance providers to translate claims, verification, and payer issues into technical requirements, and run projects in Agile sprints using Jira.</li>
+    <li>Built and launched shadow360, DDC's student shadowing platform, from the assessment engine to the data protections for a minor-heavy user base.</li>
+    <li>One of two founding members of DDC's AI/Data Science function, helping shape the roadmap and hiring as the team grows.</li>
   </ul>
 </div>
 <div class="item">
@@ -70,7 +75,9 @@
   <div class="head"><b>Data Science Intern</b><span>Dec 2023 — Feb 2024</span></div>
   <div class="org">TATA Elxsi</div>
   <ul>
-    <li>Developed and applied machine learning methods to large-scale sensor and behavioral datasets, building computational approaches for classification, anomaly detection, and pattern recognition that improved system efficiency by 15% and reduced errors by 20% in a collaborative, multidisciplinary engineering environment.</li>
+    <li>Worked on the ADAS (Advanced Driver Assistance Systems) team, developing perception algorithms for an autonomous off-road vehicle using LiDAR point cloud data.</li>
+    <li>Built Python pipelines to process and filter 3D point clouds, including ground segmentation and obstacle detection, to help the vehicle navigate unstructured off-road terrain.</li>
+    <li>Improved system efficiency by 15% and reduced errors by 20%, working alongside a multidisciplinary engineering team.</li>
   </ul>
 </div>
 <div class="item">
@@ -111,7 +118,7 @@
 </div>
 
 <h2>Patent &amp; publications</h2>
-<div class="item"><div class="head"><b>Patent (Indian Patent Office) App. No. 202441004228</b><span>Filed Jan 2024 · Published · Under Examination</span></div><ul><li><b>Hybrid Fuzzy-Logic Clinical Risk Prediction Framework for Aging-Relevant Disease:</b> Developed a novel AI system for cardiac risk prediction in clinical populations using Particle Swarm Optimization (PSO) to tune fuzzy membership functions over multi-dimensional biological attributes, with centroid-based defuzzification for interpretable, quantitative risk scoring. Applied advanced feature selection pipelines and statistical modeling on real clinical datasets to identify biological risk patterns, producing a scalable and interpretable clinical risk scoring framework.</li></ul></div>
+<div class="item"><div class="head"><b>Granted Indian Patent No. 601763</b><span>Granted Sept 2026</span></div><ul><li><i>System and Method for Predicting a State of a Heart Using a Hybrid Fuzzy Membership Model</i> (co-inventor; applicant: VIT). Developed an interpretable cardiac risk prediction system that selects clinical attributes with Binary Brain Storm Optimization, fuzzifies them with hybrid trapezoidal–Gaussian membership functions, and scores risk through a fuzzy rule base with centroid defuzzification.</li></ul></div>
 <div class="item"><div class="head"><b>"Make Ideas into Motion using AI"</b><span>Journal of Software Engineering and Simulation, Vol. 9, Issue 4 (2023)</span></div><ul><li>Applied NLP, deep learning, data augmentation, and generative adversarial networks (GANs) to convert natural language descriptions into motion imagery, contributing to generative AI research for cognitive and neurological applications.</li></ul></div>
 <div class="item"><div class="head"><b>"Review of Security of IoT Devices"</b><span>Journal of Software Engineering and Simulation, Vol. 9, Issue 4 (2023)</span></div></div>
 

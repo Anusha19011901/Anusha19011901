@@ -77,6 +77,50 @@
     setTimeout(() => { btn.textContent = 'Send'; }, 3000);
   });
 
+  /* ── résumé intro: short clip, then the résumé ───────────── */
+  const INTRO_SRC = 'assets/resume-intro.mp4';
+  let introSeen = false;
+  try { introSeen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
+  function markSeen() { try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {} }
+
+  function playIntro(href) {
+    if (reduced || introSeen || document.querySelector('.intro')) { location.href = href; return; }
+    const box = document.createElement('div');
+    box.className = 'intro';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'loading résumé');
+    box.innerHTML = `
+      <video class="intro__video" src="${INTRO_SRC}" playsinline preload="auto"></video>
+      <div class="intro__bar">
+        <span class="intro__label"><b>loading</b>résumé</span>
+        <button class="intro__skip" type="button">skip · esc</button>
+      </div>`;
+    document.body.appendChild(box);
+    document.body.classList.add('intro-open');
+    const video = box.querySelector('video');
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      markSeen();
+      try { sessionStorage.setItem('intro-arrive', '1'); } catch (e) {}
+      box.classList.add('out');
+      setTimeout(() => { location.href = href; }, 520);
+    };
+    video.addEventListener('ended', finish);
+    video.addEventListener('error', finish);
+    box.querySelector('.intro__skip').addEventListener('click', finish);
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { finish(); document.removeEventListener('keydown', esc); } });
+    requestAnimationFrame(() => box.classList.add('in'));
+    const p = video.play();
+    if (p && p.catch) p.catch(() => { video.muted = true; video.play().catch(finish); });
+  }
+
+  $$('a[href="resume.html"]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    playIntro(a.getAttribute('href'));
+  }));
+
   /* ── konami ───────────────────────────────────────────────── */
   const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   let ki = 0;
@@ -201,7 +245,7 @@
       { text: '  github    → github.com/Anusha19011901' },
       { text: '  linkedin  → linkedin.com/in/anusha-seshadri-9021a3215' },
     ],
-    resume: () => { setTimeout(() => location.href = 'resume.html', 500); return [{ text: 'loading the plain version…', color: MUTE }]; },
+    resume: () => { setTimeout(() => { closeTerm(); playIntro('resume.html'); }, 500); return [{ text: 'loading the plain version…', color: MUTE }]; },
     hint: () => {
       const hints = [
         [{ text: 'hint 1/7:', color: RED }, { text: 'there\'s a filesystem around here somewhere.' }],
