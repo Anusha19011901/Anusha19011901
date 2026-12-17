@@ -49,7 +49,7 @@
   function spawn() {
     let last = poles[poles.length - 1];
     while (last.x < camX + W + 400) {
-      const gap = rand(130, 195) + Math.min(score * 2, 45);
+      const gap = rand(190, 250) + Math.min(score * 2, 40);
       last = { x: last.x + gap, top: GROUND - rand(200, 238) };
       poles.push(last);
     }
@@ -85,8 +85,8 @@
     if (rope) { rope = null; p.vx *= 1.03; }
   }
 
-  // game speed: same swing paths, just slower; extra slow on narrow (phone) screens
-  const speed = () => (cv.clientWidth < 640 ? 0.42 : 0.72);
+  // game speed: same swing paths, just slower than full speed
+  const speed = () => 0.72;
 
   function step() {
     t++;
