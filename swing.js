@@ -86,7 +86,7 @@
   }
 
   // game speed: same swing paths, just slower; extra slow on narrow (phone) screens
-  const speed = () => (cv.clientWidth < 640 ? 0.58 : 0.72);
+  const speed = () => (cv.clientWidth < 640 ? 0.42 : 0.72);
 
   function step() {
     t++;
