@@ -555,6 +555,15 @@ body.intro-open { overflow: hidden; }
 .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
 .sp { justify-content: space-between; }
 
+/* ============================================================
+   Swing by — mini game (swing.js)
+   ============================================================ */
+.swing { padding: 0; overflow: hidden; }
+.swing-section { padding-block: 1.4rem 1.8rem; }
+.swing canvas { display: block; width: 100%; height: 210px; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+.swing:has(canvas:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
+.swing__hint { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mute); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
