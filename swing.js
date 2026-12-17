@@ -85,11 +85,15 @@
     if (rope) { rope = null; p.vx *= 1.03; }
   }
 
+  // game speed: same swing paths, just slower; extra slow on narrow (phone) screens
+  const speed = () => (cv.clientWidth < 640 ? 0.58 : 0.72);
+
   function step() {
     t++;
-    p.vy += G;
-    if (rope) rope.L = rope.L > rope.max ? Math.max(rope.max, rope.L - 7) : Math.max(55, rope.L - 0.5); // fast reel-in so the swing always clears the ground
-    p.x += p.vx; p.y += p.vy;
+    const dt = speed();
+    p.vy += G * dt;
+    if (rope) rope.L = rope.L > rope.max ? Math.max(rope.max, rope.L - 7 * dt) : Math.max(55, rope.L - 0.5 * dt); // fast reel-in so the swing always clears the ground
+    p.x += p.vx * dt; p.y += p.vy * dt;
 
     if (rope) {
       const a = rope.q;
@@ -102,18 +106,18 @@
       }
       if (p.y > a.top) {
         const s = -ny >= 0 ? 1 : -1;
-        p.vx += -ny * s * 0.1; p.vy += nx * s * 0.1;
+        p.vx += -ny * s * 0.1 * dt; p.vy += nx * s * 0.1 * dt;
       }
     }
 
-    p.vx *= 0.999;
+    p.vx *= Math.pow(0.999, dt);
     const sp = Math.hypot(p.vx, p.vy);
     if (sp > 15) { p.vx *= 15 / sp; p.vy *= 15 / sp; }
     if (p.y < 12) { p.y = 12; if (p.vy < 0) p.vy = 0; }
 
     for (const q of poles) if (!q.passed && q.x < p.x) { q.passed = true; score++; }
 
-    camX += (p.x - W * 0.32 - camX) * 0.12;
+    camX += (p.x - W * 0.32 - camX) * 0.12 * dt;
     spawn();
     if (miss) miss--;
 
